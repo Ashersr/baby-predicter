@@ -82,8 +82,15 @@
       font-size: 64px;
       line-height: 1;
       margin-bottom: 16px;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       animation: bob 3s ease-in-out infinite;
+    }
+
+    .emoji-header .side {
+      font-size: 48px;
     }
 
     @keyframes bob {
@@ -288,7 +295,7 @@
 
   <!-- Card -->
   <div class="card">
-    <span class="emoji-header">👶</span>
+    <span class="emoji-header"><span class="side">👩‍🍼</span>👶<span class="side">👨‍🍼</span></span>
     <h1>Will and Reilly's baby Predictor</h1>
     <p class="subtitle">The universe decides. You just press the button.</p>
     <div class="divider"></div>
@@ -321,7 +328,7 @@
   </div>
 
   <script>
-    const BABY_CHANCE = 0.51;   // 51% chance of baby
+    const BABY_CHANCE = 0.59;   // 59% chance of baby
     const THINK_MS   = 2200;    // loading duration
 
     function show(id) {
@@ -347,13 +354,13 @@
         emoji.textContent = '🍼';
         text.textContent  = 'Baby is coming today!';
         text.className    = 'result-text baby';
-        sub.textContent   = 'Congratulations! The stork is on its way. 🎀';
+        sub.textContent   = 'Uni and Xavi have a new sister!';
         launchConfetti();
       } else {
         emoji.textContent = '🌙';
         text.textContent  = 'No baby today.';
         text.className    = 'result-text no-baby';
-        sub.textContent   = 'Maybe next time! The cosmos has other plans. ✨';
+        sub.textContent   = 'Uni and Xavi eagerly await their sister for another day.';
       }
 
       // Re-trigger the pop animation
